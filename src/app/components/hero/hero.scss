@@ -1,0 +1,119 @@
+
+.hero {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  background-image: url('/images/zimta-hero.jpeg');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 55, 28, 0.98) 0%,
+    rgba(0, 55, 28, 0.92) 32%,
+    rgba(0, 55, 28, 0.45) 60%,
+    rgba(0, 55, 28, 0.05) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1250px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 75px 30px;
+  color: white;
+}
+
+.hero-eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.accent-line {
+  width: 95px;
+  height: 4px;
+  margin: 20px 0;
+  background: linear-gradient(
+    90deg, #00a83b 50%, #ffd400 75%, #d00020 75%
+  );
+}
+
+h1 {
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1.13;
+  font-weight: 800;
+  max-width: 750px;
+  letter-spacing: -1.5px;
+}
+
+h1 span {
+  color: #ffd400;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 580px;
+  margin-top: 22px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: #00a83b;
+  color: white;
+}
+
+.btn-outline {
+  border: 2px solid white;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 520px;
+    background-position: 65% center;
+  }
+
+  .hero-overlay {
+    background: rgba(0, 55, 28, 0.83);
+  }
+
+  .hero-content {
+    padding: 65px 22px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}

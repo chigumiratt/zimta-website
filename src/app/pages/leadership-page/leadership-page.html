@@ -1,0 +1,157 @@
+
+<main class="leadership-page">
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Leadership</span>
+      </nav>
+
+      <h1>Leadership & Governance</h1>
+
+      <p>
+        Learn about the leadership and representative
+        structures that guide ZIMTA's work.
+      </p>
+    </div>
+  </section>
+
+  <!-- Leadership Introduction -->
+  <section class="intro-section">
+    <div class="container">
+      <span class="eyebrow">OUR LEADERSHIP</span>
+
+      <h2>Committed to Serving Educators</h2>
+
+      <p>
+        ZIMTA's leadership and governance structures
+        support the association's mission of representing
+        educators and advancing their professional interests.
+      </p>
+    </div>
+  </section>
+
+  <!-- Leadership Profiles -->
+  <section class="leaders-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">NATIONAL LEADERSHIP</span>
+        <h2>Meet Our Leadership</h2>
+        <p>
+          Leadership profiles will be published
+          following official confirmation.
+        </p>
+      </div>
+
+      <div class="leaders-grid">
+        @for (leader of leaders; track leader.id) {
+          <article class="leader-card">
+
+            <div class="leader-image">
+              <img
+                [src]="leader.image"
+                [alt]="'Profile placeholder for ' + leader.position"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="leader-content">
+              <h3>{{ leader.name }}</h3>
+
+              <span class="leader-position">
+                {{ leader.position }}
+              </span>
+
+              <p>{{ leader.description }}</p>
+            </div>
+
+          </article>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Governance -->
+  <section class="governance-section">
+    <div class="container governance-grid">
+
+      <div>
+        <span class="eyebrow">GOOD GOVERNANCE</span>
+
+        <h2>Leadership Built on Accountability</h2>
+
+        <p>
+          Effective governance helps ensure that
+          the association remains focused on its
+          members' interests and organisational objectives.
+        </p>
+
+        <p>
+          ZIMTA's representative structures support
+          participation, decision-making and communication
+          across the organisation.
+        </p>
+      </div>
+
+      <div class="governance-card">
+        <h3>Our Governance Principles</h3>
+
+        <ul>
+          <li>Accountability and transparency</li>
+          <li>Member representation</li>
+          <li>Professionalism and integrity</li>
+          <li>Participation and inclusion</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Organisational Structure -->
+  <section class="structure-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">OUR STRUCTURE</span>
+        <h2>Representation at Every Level</h2>
+      </div>
+
+      <div class="structure-grid">
+        @for (structure of structures; track structure.number) {
+          <article class="structure-card">
+            <span class="structure-number">
+              {{ structure.number }}
+            </span>
+
+            <h3>{{ structure.title }}</h3>
+            <p>{{ structure.description }}</p>
+          </article>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="leadership-cta">
+    <div class="container">
+      <h2>Be Part of the ZIMTA Community</h2>
+
+      <p>
+        Discover how membership connects you
+        with a professional association representing
+        educators across Zimbabwe.
+      </p>
+
+      <a routerLink="/membership" class="cta-button">
+        Explore Membership →
+      </a>
+    </div>
+  </section>
+
+</main>

@@ -1,0 +1,223 @@
+
+:host {
+  display: block;
+}
+
+.container {
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 85px 5%;
+}
+
+.page-banner {
+  background: linear-gradient(110deg, #004525, #00783b);
+  color: white;
+  padding: 90px 5%;
+
+  h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 22px 0;
+  }
+
+  p {
+    font-size: 18px;
+    max-width: 680px;
+    line-height: 1.7;
+    color: #e0f2e7;
+  }
+}
+
+.breadcrumbs {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+
+  a {
+    color: #f5c518;
+    text-decoration: none;
+  }
+}
+
+.hero-button,
+.primary-button,
+.cta-button {
+  display: inline-block;
+  background: #f5c518;
+  color: #173d24;
+  padding: 15px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+  margin-top: 25px;
+}
+
+.intro-grid,
+.eligibility-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.eyebrow {
+  color: #008c3a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+h2 {
+  font-size: clamp(30px, 3.5vw, 46px);
+  color: #14251c;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 18px 0 25px;
+}
+
+.intro-grid p,
+.eligibility-grid p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.benefits-section,
+.steps-section {
+  background: #f7f9f7;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+
+  p {
+    color: #64748b;
+    line-height: 1.7;
+  }
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.benefit-card,
+.step-card,
+.eligibility-card {
+  background: white;
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.04);
+
+  h3 {
+    color: #14251c;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 15px 0;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+.benefit-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  background: #e8f5ed;
+  border-radius: 12px;
+  font-size: 30px;
+}
+
+.eligibility-card {
+  background: #edf7f0;
+  border-left: 5px solid #008c3a;
+}
+
+.primary-button {
+  background: #00582b;
+  color: white;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.step-number {
+  color: #008c3a;
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.final-cta {
+  background: #00582b;
+  color: white;
+  text-align: center;
+
+  h2 {
+    color: white;
+  }
+
+  p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #e0f2e7;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 1024px) {
+  .benefits-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 65px 6%;
+  }
+
+  .intro-grid,
+  .eligibility-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .intro-image img {
+    height: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  .benefits-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit-card,
+  .step-card {
+    padding: 25px;
+  }
+}

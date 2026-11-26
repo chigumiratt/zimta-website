@@ -1,0 +1,281 @@
+
+:host {
+  display: block;
+}
+
+.container {
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.page-banner {
+  background: linear-gradient(110deg, #004525, #00783b);
+  color: white;
+  padding: 85px 5%;
+
+  h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    margin: 22px 0;
+  }
+
+  p {
+    color: #e0f2e7;
+    font-size: 18px;
+    max-width: 680px;
+    line-height: 1.7;
+  }
+}
+
+.breadcrumbs {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+
+  a {
+    color: #f5c518;
+    text-decoration: none;
+  }
+}
+
+.intro-section {
+  padding: 85px 5%;
+  text-align: center;
+
+  .container {
+    max-width: 800px;
+  }
+
+  h2 {
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 800;
+    color: #14251c;
+    margin: 18px 0;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
+
+.eyebrow {
+  color: #008c3a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.leaders-section,
+.structure-section {
+  padding: 85px 5%;
+  background: #f7f9f7;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+
+  h2 {
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 800;
+    color: #14251c;
+    margin: 18px 0;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 16px;
+  }
+}
+
+.leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.leader-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+  transition: transform .25s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.leader-image {
+  height: 310px;
+  background: #e7eee9;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.leader-content {
+  padding: 25px;
+  text-align: center;
+
+  h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #14251c;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 15px;
+  }
+}
+
+.leader-position {
+  color: #008c3a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.governance-section {
+  padding: 90px 5%;
+}
+
+.governance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+
+  h2 {
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 800;
+    color: #14251c;
+    margin: 18px 0;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+}
+
+.governance-card {
+  background: #edf7f0;
+  padding: 40px;
+  border-radius: 16px;
+
+  h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 25px;
+  }
+
+  ul {
+    padding-left: 20px;
+  }
+
+  li {
+    color: #475569;
+    margin-bottom: 18px;
+  }
+}
+
+.structure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.structure-card {
+  background: white;
+  border-radius: 14px;
+  padding: 35px;
+  border-top: 4px solid #008c3a;
+
+  h3 {
+    color: #14251c;
+    font-size: 21px;
+    margin: 15px 0;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 1.7;
+  }
+}
+
+.structure-number {
+  color: #008c3a;
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.leadership-cta {
+  background: #00582b;
+  color: white;
+  text-align: center;
+  padding: 85px 5%;
+
+  h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+  }
+
+  p {
+    color: #e0f2e7;
+    max-width: 650px;
+    margin: 20px auto 30px;
+    line-height: 1.7;
+  }
+}
+
+.cta-button {
+  display: inline-block;
+  background: #f5c518;
+  color: #173d24;
+  padding: 15px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .leaders-grid,
+  .structure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .governance-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .leaders-grid,
+  .structure-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-banner,
+  .intro-section,
+  .leaders-section,
+  .governance-section,
+  .structure-section,
+  .leadership-cta {
+    padding: 65px 6%;
+  }
+
+  .governance-card {
+    padding: 28px;
+  }
+}

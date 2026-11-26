@@ -1,0 +1,15 @@
+
+<section class="services-section">
+  <div class="services-container">
+    @for (service of services; track service.title) {
+      <article class="service-card">
+        <div class="service-icon" aria-hidden="true">
+          {{ service.icon }}
+        </div>
+
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+      </article>
+    }
+  </div>
+</section>

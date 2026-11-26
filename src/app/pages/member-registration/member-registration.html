@@ -1,0 +1,674 @@
+
+<main class="registration-page">
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <a routerLink="/membership">Membership</a>
+        <span>/</span>
+        <span aria-current="page">Registration</span>
+      </nav>
+
+      <h1>Become a ZIMTA Member</h1>
+
+      <p>
+        Complete the membership application
+        to begin your journey with ZIMTA.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="registration-section">
+    <div class="registration-container">
+
+      <!-- Progress Indicator -->
+      <div class="progress-header">
+        <span>
+          Step {{ currentStep() + 1 }} of {{ steps.length }}
+        </span>
+
+        <span>{{ progress() }}%</span>
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Registration progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="progress()">
+
+        <div
+          class="progress-fill"
+          [style.width.%]="progress()">
+        </div>
+
+      </div>
+
+      <!-- Step Navigation -->
+      <div class="stepper">
+
+        @for (step of steps; track step; let i = $index) {
+
+          <button
+            type="button"
+            class="step"
+            [class.active]="currentStep() === i"
+            [class.completed]="currentStep() > i"
+            [disabled]="i >= currentStep()"
+            [attr.aria-current]="currentStep() === i ? 'step' : null"
+            (click)="goToStep(i)">
+
+            <span class="step-circle">
+
+              @if (currentStep() > i) {
+                ✓
+              } @else {
+                {{ i + 1 }}
+              }
+
+            </span>
+
+            <span class="step-label">{{ step }}</span>
+
+          </button>
+
+        }
+
+      </div>
+
+      <!-- Registration Form -->
+      <div class="form-card">
+
+        <div class="form-heading">
+          <h2>{{ steps[currentStep()] }}</h2>
+
+          <p>
+            Fields marked with * are required.
+          </p>
+        </div>
+
+        <form
+          [formGroup]="registrationForm"
+          (ngSubmit)="submitApplication()"
+          novalidate>
+
+          @switch (currentStep()) {
+
+            <!-- STEP 1: Personal Information -->
+            @case (0) {
+
+              <div
+                formGroupName="personal"
+                class="form-grid">
+
+                <div class="form-group">
+                  <label for="firstName">First Name *</label>
+
+                  <input
+                    id="firstName"
+                    formControlName="firstName"
+                    placeholder="Enter first name"
+                    autocomplete="given-name"
+                    [class.invalid]="isInvalid('personal', 'firstName')"
+                  />
+
+                  @if (isInvalid('personal', 'firstName')) {
+                    <small class="error">
+                      Enter your first name (maximum 80 characters).
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName">Last Name *</label>
+
+                  <input
+                    id="lastName"
+                    formControlName="lastName"
+                    placeholder="Enter last name"
+                    autocomplete="family-name"
+                    [class.invalid]="isInvalid('personal', 'lastName')"
+                  />
+
+                  @if (isInvalid('personal', 'lastName')) {
+                    <small class="error">
+                      Enter your last name (maximum 80 characters).
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="dateOfBirth">
+                    Date of Birth *
+                  </label>
+
+                  <input
+                    id="dateOfBirth"
+                    type="date"
+                    formControlName="dateOfBirth"
+                    [class.invalid]="isInvalid('personal', 'dateOfBirth')"
+                  />
+
+                  @if (isInvalid('personal', 'dateOfBirth')) {
+                    <small class="error">
+                      Date of birth is required.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="gender">Gender</label>
+
+                  <select
+                    id="gender"
+                    formControlName="gender">
+
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">
+                      Prefer not to say
+                    </option>
+
+                  </select>
+                </div>
+
+              </div>
+            }
+
+            <!-- STEP 2: Contact Information -->
+            @case (1) {
+
+              <div
+                formGroupName="contact"
+                class="form-grid">
+
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+
+                  <input
+                    id="email"
+                    type="email"
+                    formControlName="email"
+                    placeholder="Enter email address"
+                    autocomplete="email"
+                    [class.invalid]="isInvalid('contact', 'email')"
+                  />
+
+                  @if (isInvalid('contact', 'email')) {
+                    <small class="error">
+                      Enter a valid email address.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Mobile Number *</label>
+
+                  <input
+                    id="phone"
+                    type="tel"
+                    formControlName="phone"
+                    placeholder="+263..."
+                    autocomplete="tel"
+                    [class.invalid]="isInvalid('contact', 'phone')"
+                  />
+
+                  @if (isInvalid('contact', 'phone')) {
+                    <small class="error">
+                      Enter a valid mobile number.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="address">
+                    Residential Address
+                  </label>
+
+                  <textarea
+                    id="address"
+                    formControlName="address"
+                    rows="4"
+                    placeholder="Enter residential address"
+                    autocomplete="street-address">
+                  </textarea>
+                </div>
+
+              </div>
+            }
+
+            <!-- STEP 3: Employment Details -->
+            @case (2) {
+
+              <div
+                formGroupName="employment"
+                class="form-grid">
+
+                <div class="form-group">
+                  <label for="province">Province *</label>
+
+                  <select
+                    id="province"
+                    formControlName="province"
+                    [class.invalid]="isInvalid('employment', 'province')">
+
+                    <option value="">Select province</option>
+
+                    @for (province of provinces; track province) {
+                      <option [value]="province">
+                        {{ province }}
+                      </option>
+                    }
+
+                  </select>
+
+                  @if (isInvalid('employment', 'province')) {
+                    <small class="error">
+                      Select your province.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="district">District *</label>
+
+                  <input
+                    id="district"
+                    formControlName="district"
+                    placeholder="Enter district"
+                    [class.invalid]="isInvalid('employment', 'district')"
+                  />
+
+                  @if (isInvalid('employment', 'district')) {
+                    <small class="error">
+                      District is required.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="schoolName">
+                    School / Institution *
+                  </label>
+
+                  <input
+                    id="schoolName"
+                    formControlName="schoolName"
+                    placeholder="Enter school or institution"
+                    [class.invalid]="isInvalid('employment', 'schoolName')"
+                  />
+
+                  @if (isInvalid('employment', 'schoolName')) {
+                    <small class="error">
+                      School or institution is required.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="employmentStatus">
+                    Employment Status *
+                  </label>
+
+                  <select
+                    id="employmentStatus"
+                    formControlName="employmentStatus"
+                    [class.invalid]="isInvalid('employment', 'employmentStatus')">
+
+                    <option value="">Select status</option>
+
+                    @for (status of employmentStatuses; track status) {
+                      <option [value]="status">
+                        {{ status }}
+                      </option>
+                    }
+
+                  </select>
+
+                  @if (isInvalid('employment', 'employmentStatus')) {
+                    <small class="error">
+                      Select your employment status.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="position">
+                    Teaching Position *
+                  </label>
+
+                  <input
+                    id="position"
+                    formControlName="position"
+                    placeholder="Enter your position"
+                    [class.invalid]="isInvalid('employment', 'position')"
+                  />
+
+                  @if (isInvalid('employment', 'position')) {
+                    <small class="error">
+                      Position is required.
+                    </small>
+                  }
+                </div>
+
+              </div>
+            }
+
+            <!-- STEP 4: Membership Information -->
+            @case (3) {
+
+              <div
+                formGroupName="membership"
+                class="form-grid">
+
+                <div class="form-group full-width">
+                  <label for="applicationType">
+                    Application Type *
+                  </label>
+
+                  <select
+                    id="applicationType"
+                    formControlName="applicationType"
+                    [class.invalid]="isInvalid('membership', 'applicationType')">
+
+                    <option value="">
+                      Select application type
+                    </option>
+
+                    @for (type of applicationTypes; track type) {
+                      <option [value]="type">
+                        {{ type }}
+                      </option>
+                    }
+
+                  </select>
+
+                  @if (isInvalid('membership', 'applicationType')) {
+                    <small class="error">
+                      Select an application type.
+                    </small>
+                  }
+                </div>
+
+                @if (
+                  registrationForm.controls.membership
+                    .controls.applicationType.value === 'Rejoining'
+                ) {
+
+                  <div class="form-group full-width">
+                    <label for="previousMembershipNumber">
+                      Previous Membership Number
+                    </label>
+
+                    <input
+                      id="previousMembershipNumber"
+                      formControlName="previousMembershipNumber"
+                      placeholder="Enter number if known"
+                    />
+                  </div>
+
+                }
+
+                <div class="information-box full-width">
+                  <h3>Membership Subscriptions</h3>
+
+                  <p>
+                    Applicable membership fees and
+                    subscription arrangements will be
+                    communicated after confirmation
+                    of your application requirements.
+                  </p>
+                </div>
+
+              </div>
+            }
+
+            <!-- STEP 5: Review & Declaration -->
+            @case (4) {
+
+              <div class="review-section">
+
+                <div class="review-card">
+
+                  <div class="review-heading">
+                    <h3>Personal Information</h3>
+
+                    <button type="button" (click)="goToStep(0)">
+                      Edit
+                    </button>
+                  </div>
+
+                  <p>
+                    <strong>Full Name:</strong>
+                    {{ registrationForm.controls.personal.value.firstName }}
+                    {{ registrationForm.controls.personal.value.lastName }}
+                  </p>
+
+                  <p>
+                    <strong>Date of Birth:</strong>
+                    {{ registrationForm.controls.personal.value.dateOfBirth }}
+                  </p>
+
+                  <p>
+                    <strong>Gender:</strong>
+                    {{ registrationForm.controls.personal.value.gender || 'Not provided' }}
+                  </p>
+
+                </div>
+
+                <div class="review-card">
+
+                  <div class="review-heading">
+                    <h3>Contact Information</h3>
+
+                    <button type="button" (click)="goToStep(1)">
+                      Edit
+                    </button>
+                  </div>
+
+                  <p>
+                    <strong>Email:</strong>
+                    {{ registrationForm.controls.contact.value.email }}
+                  </p>
+
+                  <p>
+                    <strong>Phone:</strong>
+                    {{ registrationForm.controls.contact.value.phone }}
+                  </p>
+
+                  <p>
+                    <strong>Address:</strong>
+                    {{ registrationForm.controls.contact.value.address || 'Not provided' }}
+                  </p>
+
+                </div>
+
+                <div class="review-card">
+
+                  <div class="review-heading">
+                    <h3>Employment Details</h3>
+
+                    <button type="button" (click)="goToStep(2)">
+                      Edit
+                    </button>
+                  </div>
+
+                  <p>
+                    <strong>Province:</strong>
+                    {{ registrationForm.controls.employment.value.province }}
+                  </p>
+
+                  <p>
+                    <strong>District:</strong>
+                    {{ registrationForm.controls.employment.value.district }}
+                  </p>
+
+                  <p>
+                    <strong>School:</strong>
+                    {{ registrationForm.controls.employment.value.schoolName }}
+                  </p>
+
+                  <p>
+                    <strong>Employment Status:</strong>
+                    {{ registrationForm.controls.employment.value.employmentStatus }}
+                  </p>
+
+                  <p>
+                    <strong>Position:</strong>
+                    {{ registrationForm.controls.employment.value.position }}
+                  </p>
+
+                </div>
+
+                <div class="review-card">
+
+                  <div class="review-heading">
+                    <h3>Membership Information</h3>
+
+                    <button type="button" (click)="goToStep(3)">
+                      Edit
+                    </button>
+                  </div>
+
+                  <p>
+                    <strong>Application Type:</strong>
+                    {{ registrationForm.controls.membership.value.applicationType }}
+                  </p>
+
+                  @if (
+                    registrationForm.controls.membership.value.applicationType === 'Rejoining'
+                  ) {
+                    <p>
+                      <strong>Previous Membership Number:</strong>
+                      {{ registrationForm.controls.membership.value.previousMembershipNumber || 'Not provided' }}
+                    </p>
+                  }
+
+                </div>
+
+              </div>
+
+              <div
+                formGroupName="declaration"
+                class="declaration-section">
+
+                <h3>Declaration</h3>
+
+                <label class="checkbox-label">
+
+                  <input
+                    type="checkbox"
+                    formControlName="informationAccurate"
+                  />
+
+                  <span>
+                    I confirm that the information
+                    provided in this application
+                    is accurate.
+                  </span>
+
+                </label>
+
+                @if (isInvalid('declaration', 'informationAccurate')) {
+                  <small class="error">
+                    Please confirm your information.
+                  </small>
+                }
+
+                <label class="checkbox-label">
+
+                  <input
+                    type="checkbox"
+                    formControlName="consent"
+                  />
+
+                  <span>
+                    I consent to the processing of
+                    my information for the purpose
+                    of assessing my membership application.
+                  </span>
+
+                </label>
+
+                @if (isInvalid('declaration', 'consent')) {
+                  <small class="error">
+                    Your consent is required.
+                  </small>
+                }
+
+              </div>
+
+            }
+
+          }
+
+          <!-- Navigation Buttons -->
+          <div class="form-actions">
+
+            @if (currentStep() > 0) {
+
+              <button
+                type="button"
+                class="previous-button"
+                (click)="previousStep()">
+                ← Previous
+              </button>
+
+            } @else {
+
+              <a
+                routerLink="/membership"
+                class="cancel-button">
+                Cancel
+              </a>
+
+            }
+
+            @if (currentStep() < steps.length - 1) {
+
+              <button
+                type="button"
+                class="next-button"
+                (click)="nextStep()">
+                Next Step →
+              </button>
+
+            } @else {
+
+              <button
+                type="submit"
+                class="next-button">
+                Submit Application →
+              </button>
+
+            }
+
+          </div>
+
+          @if (statusMessage()) {
+            <div class="status-message" role="status">
+              {{ statusMessage() }}
+            </div>
+          }
+
+        </form>
+
+      </div>
+
+      <p class="help-text">
+        Need assistance with your application?
+        <a routerLink="/contact">Contact ZIMTA</a>
+      </p>
+
+    </div>
+  </section>
+
+</main>

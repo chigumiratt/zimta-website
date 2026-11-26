@@ -1,0 +1,92 @@
+
+<main class="services-page">
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Member Services</span>
+      </nav>
+
+      <h1>Member Services</h1>
+
+      <p>
+        Discover how ZIMTA works to support,
+        represent and empower educators
+        across Zimbabwe.
+      </p>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="intro-section">
+    <div class="container">
+      <span class="eyebrow">SUPPORTING OUR MEMBERS</span>
+
+      <h2>Services That Put Teachers First</h2>
+
+      <p>
+        ZIMTA is committed to supporting the
+        professional interests and welfare of
+        educators through representation,
+        advocacy and member-focused initiatives.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services-section">
+    <div class="container">
+      <div class="services-grid">
+
+        @for (service of services; track service.id) {
+          <article class="service-card" [id]="service.id">
+
+            <div class="service-icon" aria-hidden="true">
+              {{ service.icon }}
+            </div>
+
+            <h3>{{ service.title }}</h3>
+
+            <p>{{ service.description }}</p>
+
+            <ul>
+              @for (feature of service.features; track feature) {
+                <li>
+                  <span class="check" aria-hidden="true">✓</span>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+
+            <a routerLink="/contact" class="service-link">
+              Enquire About This Service
+              <span aria-hidden="true">→</span>
+            </a>
+
+          </article>
+        }
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership CTA -->
+  <section class="membership-banner">
+    <div class="container">
+      <h2>Make the Most of Your Membership</h2>
+
+      <p>
+        Learn more about ZIMTA membership and
+        the support available to educators.
+      </p>
+
+      <a routerLink="/membership" class="membership-button">
+        Explore Membership →
+      </a>
+    </div>
+  </section>
+
+</main>

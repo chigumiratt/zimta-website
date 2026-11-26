@@ -1,0 +1,169 @@
+
+<main class="membership-page">
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Membership</span>
+      </nav>
+
+      <h1>Become a ZIMTA Member</h1>
+
+      <p>
+        Join a community committed to supporting
+        educators and advancing quality education
+        across Zimbabwe.
+      </p>
+
+      <a href="#benefits" class="hero-button">
+        Explore Membership Benefits →
+      </a>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="intro-section">
+    <div class="container intro-grid">
+      <div>
+        <span class="eyebrow">WHY JOIN ZIMTA?</span>
+
+        <h2>Stronger Together for Teachers</h2>
+
+        <p>
+          Membership provides an opportunity to
+          participate in a professional association
+          dedicated to protecting teachers' interests,
+          promoting professional development and
+          advocating for quality public education.
+        </p>
+
+        <p>
+          Through collective representation and
+          professional engagement, ZIMTA works
+          to support educators across Zimbabwe.
+        </p>
+      </div>
+
+      <div class="intro-image">
+        <img
+          src="/images/membership/teachers.jpeg"
+          alt="Teachers collaborating in a professional setting"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits-section" id="benefits">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">MEMBER BENEFITS</span>
+        <h2>Why Membership Matters</h2>
+        <p>
+          Explore the areas in which ZIMTA
+          supports and represents educators.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        @for (benefit of benefits; track benefit.title) {
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              {{ benefit.icon }}
+            </div>
+
+            <h3>{{ benefit.title }}</h3>
+            <p>{{ benefit.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Eligibility -->
+  <section class="eligibility-section">
+    <div class="container eligibility-grid">
+      <div>
+        <span class="eyebrow">MEMBERSHIP ELIGIBILITY</span>
+        <h2>Who Can Join ZIMTA?</h2>
+
+        <p>
+          ZIMTA represents teachers and other
+          education personnel in Zimbabwe.
+          Membership eligibility and applicable
+          conditions are determined by the
+          association's current rules.
+        </p>
+
+        <p>
+          Contact ZIMTA to confirm eligibility,
+          membership categories, subscription
+          requirements and application procedures.
+        </p>
+      </div>
+
+      <div class="eligibility-card">
+        <h3>Interested in Membership?</h3>
+        <p>
+          Get in touch with ZIMTA for the latest
+          information about joining the association.
+        </p>
+
+<a routerLink="/membership/register" class="primary-button">
+  Start Application →
+</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Join -->
+  <section class="steps-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">GETTING STARTED</span>
+        <h2>How to Join ZIMTA</h2>
+        <p>
+          A simple guide to getting started
+          with your membership enquiry.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        @for (step of steps; track step.number) {
+          <article class="step-card">
+            <span class="step-number">
+              {{ step.number }}
+            </span>
+
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="container">
+
+    <h2>Ready to Join the ZIMTA Community?</h2>
+
+    <p>
+      Take the first step towards becoming
+      part of a professional community
+      representing educators in Zimbabwe.
+    </p>
+
+    <a routerLink="/membership/register" class="cta-button">
+      Apply for Membership →
+    </a>
+
+  </div>
+</section>
+
+</main>

@@ -1,0 +1,105 @@
+
+<main class="news-page">
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">News & Events</span>
+      </nav>
+
+      <h1>News & Events</h1>
+      <p>
+        Explore the latest articles, announcements
+        and educational updates.
+      </p>
+    </div>
+  </section>
+
+  <section class="news-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">STAY INFORMED</span>
+        <h2>Latest Updates</h2>
+        <p>
+          Browse articles and updates from our
+          education community.
+        </p>
+      </div>
+
+      <div class="filters">
+        <div class="category-filters">
+          @for (category of categories; track category) {
+            <button
+              type="button"
+              [class.active]="selectedCategory() === category"
+              [attr.aria-pressed]="selectedCategory() === category"
+              (click)="selectCategory(category)">
+              {{ category }}
+            </button>
+          }
+        </div>
+
+        <label class="search-field">
+          <span class="sr-only">Search news articles</span>
+          <input
+            type="search"
+            placeholder="Search articles..."
+            [value]="searchTerm()"
+            (input)="updateSearch($any($event.target).value)"
+          />
+        </label>
+      </div>
+
+      <div class="news-grid">
+        @for (article of filteredArticles(); track article.id) {
+          <article class="news-card">
+
+            <a
+              [routerLink]="['/news', article.id]"
+              class="news-image">
+              <img
+                [src]="article.image"
+                [alt]="article.title"
+                loading="lazy"
+              />
+              <span class="category">
+                {{ article.category }}
+              </span>
+            </a>
+
+            <div class="news-content">
+              <time [attr.datetime]="article.publishedAt">
+                {{ article.publishedAt | date:'dd MMM yyyy' }}
+              </time>
+
+              <h3>
+                <a [routerLink]="['/news', article.id]">
+                  {{ article.title }}
+                </a>
+              </h3>
+
+              <p>{{ article.summary }}</p>
+
+              <a
+                [routerLink]="['/news', article.id]"
+                class="read-more">
+                Read Article →
+              </a>
+            </div>
+
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <h3>No articles found</h3>
+            <p>Try a different search or category.</p>
+          </div>
+        }
+      </div>
+
+    </div>
+  </section>
+
+</main>

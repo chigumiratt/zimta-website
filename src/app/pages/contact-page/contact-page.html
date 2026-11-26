@@ -1,0 +1,297 @@
+
+<main class="contact-page">
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Contact Us</span>
+      </nav>
+
+      <h1>Contact Us</h1>
+
+      <p>
+        Have a question or need assistance?
+        We are here to support our educators.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container contact-grid">
+
+      <!-- Contact Information -->
+      <div class="contact-information">
+
+        <span class="eyebrow">GET IN TOUCH</span>
+
+        <h2>We Would Love to Hear From You</h2>
+
+        <p class="intro-text">
+          Contact ZIMTA for information about
+          membership, member services, professional
+          development and general enquiries.
+        </p>
+
+        <div class="contact-details">
+
+          @for (detail of contactDetails; track detail.title) {
+
+            <div class="contact-item">
+
+              <div class="contact-icon" aria-hidden="true">
+                {{ detail.icon }}
+              </div>
+
+              <div>
+                <h3>{{ detail.title }}</h3>
+                <p>{{ detail.value }}</p>
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+        <div class="membership-card">
+          <h3>Interested in Joining ZIMTA?</h3>
+
+          <p>
+            Discover membership benefits and
+            learn how to become a member.
+          </p>
+
+          <a routerLink="/membership">
+            Explore Membership →
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Contact Form -->
+      <div class="form-card">
+
+        <h2>Send Us a Message</h2>
+
+        <p class="form-description">
+          Complete the form below.
+          Fields marked with * are required.
+        </p>
+
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="submitForm()"
+          novalidate>
+
+          <div class="form-grid">
+
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+
+              <input
+                id="fullName"
+                type="text"
+                formControlName="fullName"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                [class.invalid]="isInvalid('fullName')"
+              />
+
+              @if (isInvalid('fullName')) {
+                <small class="error">
+                  Enter a name between 3 and 100 characters.
+                </small>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                [class.invalid]="isInvalid('email')"
+              />
+
+              @if (isInvalid('email')) {
+                <small class="error">
+                  Enter a valid email address.
+                </small>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+
+              <input
+                id="phone"
+                type="tel"
+                formControlName="phone"
+                placeholder="+263..."
+                autocomplete="tel"
+                [class.invalid]="isInvalid('phone')"
+              />
+
+              @if (isInvalid('phone')) {
+                <small class="error">
+                  Enter a valid phone number.
+                </small>
+              }
+            </div>
+
+            <!-- Enquiry Type -->
+            <div class="form-group">
+              <label for="enquiryType">
+                Enquiry Type *
+              </label>
+
+              <select
+                id="enquiryType"
+                formControlName="enquiryType"
+                [class.invalid]="isInvalid('enquiryType')">
+
+                <option value="">
+                  Select enquiry type
+                </option>
+
+                @for (type of enquiryTypes; track type) {
+                  <option [value]="type">
+                    {{ type }}
+                  </option>
+                }
+
+              </select>
+
+              @if (isInvalid('enquiryType')) {
+                <small class="error">
+                  Please select an enquiry type.
+                </small>
+              }
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group full-width">
+              <label for="subject">Subject *</label>
+
+              <input
+                id="subject"
+                type="text"
+                formControlName="subject"
+                placeholder="Enter message subject"
+                maxlength="150"
+                [class.invalid]="isInvalid('subject')"
+              />
+
+              @if (isInvalid('subject')) {
+                <small class="error">
+                  Please enter a subject.
+                </small>
+              }
+            </div>
+
+            <!-- Message -->
+            <div class="form-group full-width">
+              <label for="message">Message *</label>
+
+              <textarea
+                id="message"
+                rows="6"
+                formControlName="message"
+                placeholder="How can we assist you?"
+                maxlength="2000"
+                [class.invalid]="isInvalid('message')">
+              </textarea>
+
+              <small class="character-count">
+                {{ contactForm.controls.message.value.length }}
+                / 2000 characters
+              </small>
+
+              @if (isInvalid('message')) {
+                <small class="error">
+                  Enter a message between 10 and 2000 characters.
+                </small>
+              }
+            </div>
+
+          </div>
+
+          <!-- Consent -->
+          <div class="consent-group">
+
+            <label>
+              <input
+                type="checkbox"
+                formControlName="consent"
+              />
+
+              <span>
+                I agree to the processing of my
+                information for the purpose of
+                responding to my enquiry.
+              </span>
+            </label>
+
+            @if (isInvalid('consent')) {
+              <small class="error">
+                Please provide your consent.
+              </small>
+            }
+
+          </div>
+
+          <button type="submit" class="submit-button">
+            Send Message →
+          </button>
+
+          @if (statusMessage()) {
+            <div class="status-message" role="status">
+              {{ statusMessage() }}
+            </div>
+          }
+
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Office Location -->
+  <section class="location-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">FIND US</span>
+        <h2>Our Office Location</h2>
+        <p>
+          Zimbabwe Teachers' Association,
+          Harare, Zimbabwe.
+        </p>
+      </div>
+
+      <div class="map-placeholder">
+        <span aria-hidden="true">📍</span>
+        <h3>ZIMTA Head Office</h3>
+        <p>
+          Detailed office location and directions
+          will be available after verification.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>

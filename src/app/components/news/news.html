@@ -1,0 +1,66 @@
+
+<section class="news-section" id="news">
+  <div class="news-container">
+
+    <div class="section-header">
+      <div>
+        <div class="section-label">
+          <span class="label-line"></span>
+          LATEST UPDATES
+        </div>
+
+        <h2>News & <span>Events</span></h2>
+
+        <p class="section-description">
+          Stay informed about the latest developments,
+          announcements and activities from ZIMTA.
+        </p>
+      </div>
+
+      <a routerLink="/news" class="view-all">
+        View All News
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="news-grid">
+      @for (article of articles; track article.id) {
+        <article class="news-card">
+
+          <div class="news-image">
+            <img
+              [src]="article.image"
+              [alt]="article.title"
+              loading="lazy"
+            />
+
+            <span class="category">
+              {{ article.category }}
+            </span>
+          </div>
+
+          <div class="news-content">
+            <div class="news-date">
+              <span aria-hidden="true">📅</span>
+              {{ article.publishedAt | date:'dd MMMM yyyy' }}
+            </div>
+
+            <h3>{{ article.title }}</h3>
+
+            <p>{{ article.summary  }}</p>
+
+            <a
+              [routerLink]="['/news', article.id]"
+              class="read-more"
+              [attr.aria-label]="'Read more: ' + article.title">
+              Read More
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </article>
+      }
+    </div>
+
+  </div>
+</section>

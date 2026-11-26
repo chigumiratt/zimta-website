@@ -1,0 +1,38 @@
+
+<header class="site-header">
+  <div class="topbar">
+    <span>ZIMTA House, Harare, Zimbabwe</span>
+    <span>Zimbabwe Teachers' Association</span>
+  </div>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <a routerLink="/" class="brand">
+      <span class="brand-name">ZIMTA</span>
+      <span class="brand-subtitle">
+        Zimbabwe Teachers' Association
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <div class="nav-links" [class.open]="menuOpen()">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path"
+           (click)="menuOpen.set(false)">
+          {{ link.label }}
+        </a>
+      }
+
+      <a class="login-button" routerLink="/login">
+        Member Login
+      </a>
+    </div>
+  </nav>
+</header>

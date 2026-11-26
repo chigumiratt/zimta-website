@@ -1,0 +1,76 @@
+
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <a routerLink="/" class="footer-logo">
+          ZIMTA
+        </a>
+
+        <p class="footer-subtitle">
+          Zimbabwe Teachers' Association
+        </p>
+
+        <p>
+          Empowering educators, protecting their
+          interests and promoting quality public
+          education across Zimbabwe.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+
+        <ul>
+          @for (link of quickLinks; track link.path) {
+            <li>
+              <a [routerLink]="link.path">
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Member Services</h3>
+
+        <ul>
+          @for (service of services; track service) {
+            <li>{{ service }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+
+        <address>
+          <p>ZIMTA House</p>
+          <p>190 Herbert Chitepo Avenue</p>
+          <p>Harare, Zimbabwe</p>
+        </address>
+
+        <a routerLink="/contact" class="contact-link">
+          Send an Enquiry →
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © {{ currentYear }} Zimbabwe Teachers'
+        Association. All rights reserved.
+      </p>
+
+      <div class="footer-bottom-links">
+        <a routerLink="/privacy">Privacy Policy</a>
+        <a routerLink="/terms">Terms of Use</a>
+      </div>
+    </div>
+
+  </div>
+</footer>

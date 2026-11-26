@@ -1,0 +1,12 @@
+/* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+
+:root {
+  font-family: "Inter", Arial, sans-serif;
+  color: #14251c;
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+}
