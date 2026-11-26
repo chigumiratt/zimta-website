@@ -1,8 +1,9 @@
 
-<section class="hero">
+<section class="hero" [style.--bg-shift]="bgShift() + 'px'">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-overlay"></div>
 
-  <div class="hero-content">
+  <div class="hero-content" [style.opacity]="contentFade()">
     <div class="hero-eyebrow">
       Zimbabwe Teachers' Association
     </div>
@@ -10,8 +11,8 @@
     <div class="accent-line"></div>
 
     <h1>
-      Empowering Teachers.<br />
-      Transforming <span>Education.</span>
+      <span class="line">Empowering Teachers.</span><br />
+      <span class="line">Transforming <em>Education.</em></span>
     </h1>
 
     <p>
@@ -32,4 +33,6 @@
       </a>
     </div>
   </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
 </section>

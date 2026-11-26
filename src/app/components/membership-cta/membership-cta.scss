@@ -5,9 +5,24 @@
     #004525 0%,
     #006b35 100%
   );
+  background-size: 200% 200%;
+  animation: gradient-drift 14s ease-in-out infinite alternate;
   color: #fff;
   padding: 85px 5%;
   overflow: hidden;
+}
+
+@keyframes gradient-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  50% { translate: 0 -10px; }
 }
 
 .cta-container {
@@ -70,6 +85,8 @@ p {
 
 .btn-primary:hover {
   background: #ffdc47;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .2);
 }
 
 .btn-outline {
@@ -91,11 +108,23 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 2px dashed rgba(245, 197, 24, .45);
+    animation: spin 30s linear infinite;
+  }
 
   span {
     font-size: 58px;
     font-weight: 900;
     color: #f5c518;
+    font-variant-numeric: tabular-nums;
   }
 
   small {

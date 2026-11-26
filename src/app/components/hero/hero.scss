@@ -4,10 +4,24 @@
   min-height: 540px;
   display: flex;
   align-items: center;
+  overflow: hidden;
+  background: #00371c;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -40px 0 -40px 0;
   background-image: url('/images/zimta-hero.jpeg');
   background-size: cover;
   background-position: center;
-  overflow: hidden;
+  translate: 0 var(--bg-shift, 0px);
+  animation: ken-burns 14s var(--ease-out) both;
+  will-change: transform, translate;
+}
+
+@keyframes ken-burns {
+  from { transform: scale(1.18); }
+  to { transform: scale(1.04); }
 }
 
 .hero-overlay {
@@ -20,6 +34,7 @@
     rgba(0, 55, 28, 0.45) 60%,
     rgba(0, 55, 28, 0.05) 100%
   );
+  animation: fade-in 1.2s ease both;
 }
 
 .hero-content {
@@ -30,6 +45,15 @@
   margin: 0 auto;
   padding: 75px 30px;
   color: white;
+
+  > * {
+    animation: rise .9s var(--ease-out) backwards;
+  }
+
+  > :nth-child(2) { animation: grow .8s var(--ease-out) .25s backwards; }
+  > h1 { animation: none; } /* its lines animate individually */
+  > :nth-child(4) { animation-delay: .5s; }
+  > :nth-child(5) { animation-delay: .65s; }
 }
 
 .hero-eyebrow {
@@ -37,12 +61,14 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
+  animation-delay: .1s;
 }
 
 .accent-line {
   width: 95px;
   height: 4px;
   margin: 20px 0;
+  transform-origin: left;
   background: linear-gradient(
     90deg, #00a83b 50%, #ffd400 75%, #d00020 75%
   );
@@ -54,10 +80,25 @@ h1 {
   font-weight: 800;
   max-width: 750px;
   letter-spacing: -1.5px;
-}
 
-h1 span {
-  color: #ffd400;
+  .line {
+    display: inline-block;
+    animation: rise 1s var(--ease-out) .35s backwards;
+  }
+
+  .line + br + .line {
+    animation-delay: .5s;
+  }
+
+  em {
+    font-style: normal;
+    color: #ffd400;
+    background: linear-gradient(90deg, #ffd400, #fff1a0, #ffd400) 0 0 / 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 6s linear 1.5s infinite;
+  }
 }
 
 p {
@@ -82,26 +123,93 @@ p {
   border-radius: 8px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform .2s, background .2s;
+  transition: translate .25s var(--ease-out), background-color .2s, color .2s, box-shadow .25s;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  translate: 0 -3px;
 }
 
 .btn-primary {
   background: #00a83b;
   color: white;
+  box-shadow: 0 0 0 0 rgba(0, 168, 59, .55);
+  animation: pulse 2.6s ease-out 1.8s 3;
+
+  &:hover {
+    background: #00c044;
+    box-shadow: 0 12px 26px rgba(0, 168, 59, .35);
+  }
 }
 
 .btn-outline {
   border: 2px solid white;
   color: white;
+
+  &:hover {
+    background: white;
+    color: #00371c;
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  z-index: 1;
+  width: 24px;
+  height: 38px;
+  margin-left: -12px;
+  border: 2px solid rgba(255, 255, 255, .6);
+  border-radius: 14px;
+  animation: fade-in 1s ease 1.4s backwards;
+
+  span {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: white;
+    animation: scroll-dot 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; }
+}
+
+@keyframes grow {
+  from { transform: scaleX(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 16px rgba(0, 168, 59, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 168, 59, 0); }
+}
+
+@keyframes scroll-dot {
+  0% { opacity: 0; translate: 0 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; translate: 0 14px; }
 }
 
 @media (max-width: 768px) {
   .hero {
     min-height: 520px;
+  }
+
+  .hero-bg {
     background-position: 65% center;
   }
 
@@ -115,5 +223,9 @@ p {
 
   p {
     font-size: 16px;
+  }
+
+  .scroll-cue {
+    display: none;
   }
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: confirm the domain (also set in src/app/core/site-info.ts, index.html and robots.txt). Add new pages/articles here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.zimta.org.zw/</loc></url>
+  <url><loc>https://www.zimta.org.zw/about</loc></url>
+  <url><loc>https://www.zimta.org.zw/membership</loc></url>
+  <url><loc>https://www.zimta.org.zw/membership/register</loc></url>
+  <url><loc>https://www.zimta.org.zw/services</loc></url>
+  <url><loc>https://www.zimta.org.zw/leadership</loc></url>
+  <url><loc>https://www.zimta.org.zw/news</loc></url>
+  <url><loc>https://www.zimta.org.zw/news/1</loc></url>
+  <url><loc>https://www.zimta.org.zw/news/2</loc></url>
+  <url><loc>https://www.zimta.org.zw/news/3</loc></url>
+  <url><loc>https://www.zimta.org.zw/news/4</loc></url>
+  <url><loc>https://www.zimta.org.zw/events</loc></url>
+  <url><loc>https://www.zimta.org.zw/resources</loc></url>
+  <url><loc>https://www.zimta.org.zw/faq</loc></url>
+  <url><loc>https://www.zimta.org.zw/contact</loc></url>
+  <url><loc>https://www.zimta.org.zw/privacy</loc></url>
+  <url><loc>https://www.zimta.org.zw/terms</loc></url>
+</urlset>

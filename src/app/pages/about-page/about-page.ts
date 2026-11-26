@@ -11,6 +11,33 @@ import { RouterLink } from '@angular/router';
 })
 export class AboutPage {
 
+  /*
+   * TODO: confirm milestones and add specific years/events with the
+   * Secretariat (e.g. key mergers, landmark agreements, anniversaries).
+   */
+  readonly milestones = [
+    {
+      year: '1942',
+      title: 'Our beginnings',
+      text: 'Teachers come together to form an association that will give the profession a collective voice.'
+    },
+    {
+      year: '1980',
+      title: 'A new chapter',
+      text: 'With Zimbabwe\'s independence, public education expands rapidly and the association grows alongside it to serve more teachers.'
+    },
+    {
+      year: '2000s',
+      title: 'Strengthening support',
+      text: 'Legal, welfare and professional development services broaden to meet members\' changing needs.'
+    },
+    {
+      year: 'Today',
+      title: 'A national voice',
+      text: 'ZIMTA represents educators across all ten provinces, advocating for teachers and quality public education.'
+    }
+  ];
+
   values = [
     {
       icon: '🏅',

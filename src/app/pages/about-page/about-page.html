@@ -60,6 +60,28 @@
     </div>
   </section>
 
+  <!-- History Timeline -->
+  <section class="timeline-section" id="history">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">OUR JOURNEY</span>
+        <h2>Over Eight Decades of Service</h2>
+      </div>
+
+      <ol class="timeline">
+        @for (m of milestones; track m.year) {
+          <li class="timeline-item">
+            <span class="timeline-year">{{ m.year }}</span>
+            <div class="timeline-card">
+              <h3>{{ m.title }}</h3>
+              <p>{{ m.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
   <!-- Vision and Mission -->
   <section class="purpose-section" id="mandate">
     <div class="container">

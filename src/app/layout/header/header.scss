@@ -1,14 +1,22 @@
 
 :host {
-  display: block;
+  display: contents;
 }
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: white;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(10px);
   box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+  transition: box-shadow .3s ease, background-color .3s ease;
+  /* Stays put while page content cross-fades */
+  view-transition-name: site-header;
+}
+
+.site-header.scrolled {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
 }
 
 .topbar {
@@ -27,12 +35,40 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  transition: min-height .35s var(--ease-out), padding .35s var(--ease-out);
+}
+
+.scrolled .navbar {
+  min-height: 64px;
+  padding-block: 8px;
 }
 
 .brand {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
+}
+
+/* Transparent, trimmed logo (185×115) — sized by height, width follows */
+.brand-logo {
+  display: block;
+  height: 70px;
+  width: auto;
+  transition: height .35s var(--ease-out), scale .4s var(--ease-spring);
+}
+
+.brand:hover .brand-logo {
+  scale: 1.05;
+}
+
+.scrolled .brand-logo {
+  height: 52px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand-name {
@@ -40,6 +76,15 @@
   font-size: 34px;
   font-weight: 900;
   line-height: 1;
+  transition: font-size .35s var(--ease-out), letter-spacing .3s ease;
+}
+
+.brand:hover .brand-name {
+  letter-spacing: 1px;
+}
+
+.scrolled .brand-name {
+  font-size: 28px;
 }
 
 .brand-subtitle {
@@ -55,14 +100,38 @@
 }
 
 .nav-links a {
+  position: relative;
   color: #17231c;
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
-}
+  padding-block: 6px;
+  transition: color .2s ease;
 
-.nav-links a:hover {
-  color: #008c3a;
+  &:not(.login-button)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: #00a83b;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .35s var(--ease-out);
+  }
+
+  &:hover,
+  &.active {
+    color: #008c3a;
+  }
+
+  &:hover::after,
+  &.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 
 .nav-links .login-button {
@@ -70,14 +139,44 @@
   color: white;
   padding: 13px 18px;
   border-radius: 7px;
+  transition: background-color .2s ease, box-shadow .25s ease, translate .25s var(--ease-out);
+
+  &:hover {
+    color: white;
+    background: #008c3a;
+    translate: 0 -2px;
+    box-shadow: 0 8px 18px rgba(0, 88, 43, .25);
+  }
 }
 
 .menu-toggle {
   display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
-  font-size: 28px;
   cursor: pointer;
+
+  span {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: #14251c;
+    transition: transform .35s var(--ease-out), opacity .2s ease, top .35s var(--ease-out);
+
+    &:nth-child(1) { top: 14px; }
+    &:nth-child(2) { top: 21px; }
+    &:nth-child(3) { top: 28px; }
+  }
+
+  &.open span {
+    &:nth-child(1) { top: 21px; transform: rotate(45deg); }
+    &:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    &:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+  }
 }
 
 @media (max-width: 1100px) {
@@ -86,7 +185,7 @@
   }
 
   .nav-links {
-    display: none;
+    display: flex;
     position: absolute;
     top: 100%;
     left: 0;
@@ -95,11 +194,42 @@
     padding: 20px 5%;
     flex-direction: column;
     align-items: stretch;
+    gap: 6px;
     box-shadow: 0 12px 18px rgba(0, 0, 0, .1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity .25s ease, transform .35s var(--ease-out), visibility 0s linear .35s;
+
+    a {
+      padding: 10px 0;
+      opacity: 0;
+      translate: -12px 0;
+      transition: color .2s ease, opacity .3s ease, translate .4s var(--ease-out);
+    }
+
+    a::after {
+      display: none;
+    }
+
+    .login-button {
+      text-align: center;
+      margin-top: 8px;
+      padding: 13px 18px;
+    }
   }
 
   .nav-links.open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+
+    a {
+      opacity: 1;
+      translate: 0 0;
+      transition-delay: calc(var(--i, 0) * 35ms + 60ms);
+    }
   }
 }
 
@@ -108,7 +238,23 @@
     display: none;
   }
 
-  .brand-name {
+  .brand-name,
+  .scrolled .brand-name {
     font-size: 28px;
+  }
+
+  .brand-logo,
+  .scrolled .brand-logo {
+    height: 50px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-subtitle {
+    display: none;
   }
 }

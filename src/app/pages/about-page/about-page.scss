@@ -207,3 +207,101 @@
     bottom: -15px;
   }
 }
+
+/* ---------- History timeline ---------- */
+
+.timeline-section {
+  padding: 90px 5%;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+
+  /* Connecting line behind the year markers */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 6%;
+    right: 6%;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #00582b, #00a83b 60%, #f5c518);
+  }
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.timeline-year {
+  position: relative;
+  z-index: 1;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #00582b;
+  color: #fff;
+  font-weight: 900;
+  font-size: 17px;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+.timeline-item:last-child .timeline-year {
+  background: #f5c518;
+  color: #14251c;
+}
+
+.timeline-card {
+  h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #14251c;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 900px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-left: 8px;
+
+    &::before {
+      top: 10px;
+      bottom: 10px;
+      left: 46px;
+      right: auto;
+      width: 3px;
+      height: auto;
+      background: linear-gradient(180deg, #00582b, #00a83b 60%, #f5c518);
+    }
+  }
+
+  .timeline-item {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .timeline-year {
+    flex: none;
+    min-width: 80px;
+    text-align: center;
+  }
+}

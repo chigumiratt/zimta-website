@@ -17,6 +17,7 @@ import {
 import {
   MembershipApplication
 } from '../../models/membership-application';
+import { FormSubmit } from '../../core/form-submit';
 
 @Component({
   selector: 'app-member-registration',
@@ -31,9 +32,13 @@ import {
 export class MemberRegistration {
 
   private readonly fb = inject(FormBuilder);
+  private readonly forms = inject(FormSubmit);
 
   readonly currentStep = signal(0);
   readonly statusMessage = signal('');
+  readonly statusKind = signal<'success' | 'info' | 'error'>('info');
+  readonly submitting = signal(false);
+  readonly submitted = signal(false);
 
   readonly steps = [
     'Personal Information',
@@ -203,7 +208,11 @@ export class MemberRegistration {
       (control.touched || control.dirty);
   }
 
-  submitApplication(): void {
+  async submitApplication(): Promise<void> {
+
+    if (this.submitting() || this.submitted()) {
+      return;
+    }
 
     if (this.currentStep() !== this.steps.length - 1) {
       this.nextStep();
@@ -228,13 +237,29 @@ export class MemberRegistration {
     const application: MembershipApplication =
       this.registrationForm.getRawValue();
 
-    // Future API integration:
-    // POST /api/v1/membership/applications
-    // Send application through an Angular service.
+    // Endpoint is configured in core/site-info.ts (SITE.forms.membership),
+    // e.g. the future POST /api/v1/membership/applications.
+    this.submitting.set(true);
+    const result = await this.forms.send('membership', application);
+    this.submitting.set(false);
 
+    if (result === 'sent') {
+      this.submitted.set(true);
+      this.statusKind.set('success');
+      this.statusMessage.set(
+        'Thank you! Your application has been received. ' +
+        'Our membership team will contact you once it has been reviewed.'
+      );
+      return;
+    }
+
+    this.statusKind.set(result === 'error' ? 'error' : 'info');
     this.statusMessage.set(
-      'Your application has passed validation. ' +
-      'Online submission is not yet available.'
+      (result === 'error'
+        ? 'We could not submit your application just now. '
+        : 'Your details are complete, but online submission is not available yet. ') +
+      'To finish joining, please ' + this.forms.fallbackContact() +
+      '. You can also download a paper form from our Resources page.'
     );
   }
 }

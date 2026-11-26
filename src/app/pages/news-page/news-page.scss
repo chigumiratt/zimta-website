@@ -241,3 +241,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+.events-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #f5c518;
+  color: #14251c;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color .2s;
+
+  &:hover { background: #ffd84a; }
+}

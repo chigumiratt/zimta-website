@@ -1,0 +1,64 @@
+<main class="std-page">
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Resources</span>
+      </nav>
+      <h1>Resources &amp; Downloads</h1>
+      <p>
+        Forms, governance documents and information for members,
+        all in one place.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="filters" role="group" aria-label="Filter by category">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            [class.active]="selected() === category"
+            [attr.aria-pressed]="selected() === category"
+            (click)="selected.set(category)">
+            {{ category }}
+          </button>
+        }
+      </div>
+
+      <div class="card-grid">
+        @for (item of resources(); track item.title) {
+          <article class="card resource">
+            <div class="resource-top">
+              <span class="file-icon" aria-hidden="true">{{ item.format }}</span>
+              <span class="tag muted">{{ item.category }}</span>
+            </div>
+
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+
+            @if (item.file) {
+              <a class="download" [href]="item.file" download>
+                Download {{ item.format }}
+                @if (item.size) { <span class="size">({{ item.size }})</span> }
+              </a>
+            } @else {
+              <span class="pending">Available soon</span>
+            }
+          </article>
+        }
+      </div>
+
+      <p class="help">
+        Can't find what you need?
+        <a routerLink="/contact">Request a document</a> and our team
+        will send it to you.
+      </p>
+    </div>
+  </section>
+
+</main>

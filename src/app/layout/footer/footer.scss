@@ -18,10 +18,20 @@
 }
 
 .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   font-size: 38px;
   font-weight: 900;
   color: white;
   text-decoration: none;
+}
+
+.footer-logo-img {
+  height: 64px;
+  width: auto;
+  /* Lifts the dark-green stems off the dark footer background */
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, .18));
 }
 
 .footer-subtitle {
@@ -94,6 +104,38 @@
   font-weight: 700;
 }
 
+.footer-about app-newsletter {
+  display: block;
+  margin-top: 26px;
+  max-width: 420px;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #345241;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color .2s, border-color .2s, color .2s;
+
+    &:hover {
+      background: var(--zimta-gold);
+      border-color: var(--zimta-gold);
+      color: #14251c;
+    }
+  }
+}
+
 .footer-bottom {
   border-top: 1px solid #345241;
   padding: 25px 0;
@@ -111,6 +153,20 @@
 .footer-bottom-links {
   display: flex;
   gap: 25px;
+}
+
+.footer-bottom .powered-by {
+  a {
+    color: #f5c518;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s;
+
+    &:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+  }
 }
 
 .footer-bottom-links a {

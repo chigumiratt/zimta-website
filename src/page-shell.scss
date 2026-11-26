@@ -1,0 +1,261 @@
+/*
+ * Shared layout for content pages (FAQ, Resources, Events, Login,
+ * Privacy, Terms, 404). Scoped under .std-page so it never affects
+ * the older pages that carry their own copies of these styles.
+ */
+
+.std-page {
+  display: block;
+
+  .container {
+    max-width: 1350px;
+    margin: 0 auto;
+  }
+
+  .narrow {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .page-banner {
+    background: linear-gradient(110deg, #004525, #00783b);
+    color: #fff;
+    padding: 75px 5%;
+
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 18px 0;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #e0f2e7;
+      max-width: 680px;
+    }
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+
+    a {
+      color: var(--zimta-gold);
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  .section {
+    padding: 80px 5%;
+
+    &.tinted { background: #f0f7f2; }
+  }
+
+  .eyebrow {
+    display: inline-block;
+    color: #00773a;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+
+    h2 {
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #14251c;
+      margin: 14px 0 18px;
+    }
+
+    p {
+      color: #556274;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e3ece6;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+    transition: box-shadow .3s ease, translate .3s var(--ease-out);
+
+    &:hover {
+      box-shadow: 0 14px 34px rgba(0, 69, 37, .1);
+      translate: 0 -3px;
+    }
+
+    h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #14251c;
+      margin: 12px 0 10px;
+    }
+
+    p {
+      color: #556274;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e5f4ea;
+    color: #00582b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    &.muted {
+      background: #f1f3f5;
+      color: #556274;
+    }
+  }
+
+  .btn-solid,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--zimta-green);
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  .btn-solid {
+    background: var(--zimta-green);
+    color: #fff;
+
+    &:hover { background: #00733a; border-color: #00733a; }
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--zimta-green);
+
+    &:hover { background: #e5f4ea; }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .notice {
+    border-left: 4px solid var(--zimta-gold);
+    background: #fffbea;
+    color: #5c4a00;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Long-form text: privacy policy, terms */
+  .prose {
+    color: #334155;
+    font-size: 16px;
+    line-height: 1.8;
+
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #14251c;
+      margin: 40px 0 12px;
+    }
+
+    p, ul { margin: 0 0 16px; }
+
+    ul {
+      padding-left: 22px;
+      list-style: disc;
+    }
+
+    li { margin-bottom: 6px; }
+
+    a { color: #00773a; }
+  }
+
+  /* Bottom call-to-action band */
+  .cta-band {
+    background: linear-gradient(110deg, #004525, #00783b);
+    color: #fff;
+    text-align: center;
+    padding: 70px 5%;
+
+    h2 {
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    p { color: #e0f2e7; }
+
+    .actions { justify-content: center; }
+
+    .btn-solid {
+      background: var(--zimta-gold);
+      border-color: var(--zimta-gold);
+      color: #14251c;
+
+      &:hover { background: #ffd84a; border-color: #ffd84a; }
+    }
+
+    .btn-ghost {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .7);
+
+      &:hover { background: rgba(255, 255, 255, .1); }
+    }
+  }
+}
+
+/* ---------- Skip link (app.ts) ---------- */
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 300;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--zimta-gold);
+  color: #14251c;
+  font-weight: 800;
+  text-decoration: none;
+  translate: 0 -200%;
+  transition: translate .2s ease;
+
+  &:focus { translate: 0 0; }
+}
+
+#main-content:focus { outline: none; }

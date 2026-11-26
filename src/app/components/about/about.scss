@@ -103,6 +103,20 @@
   display: flex;
   align-items: flex-start;
   gap: 20px;
+  padding: 14px;
+  margin: -14px;
+  border-radius: 12px;
+  transition: background-color .3s ease, translate .35s var(--ease-out), box-shadow .3s ease;
+
+  &:hover {
+    background: #ffffff;
+    translate: 6px 0;
+    box-shadow: 0 8px 24px rgba(0, 69, 37, .08);
+
+    .highlight-icon {
+      transform: scale(1.15) rotate(-8deg);
+    }
+  }
 
   h3 {
     color: #111827;
@@ -127,6 +141,16 @@
   place-items: center;
   color: #007a35;
   font-size: 34px;
+  transition: transform .45s var(--ease-spring);
+}
+
+.label-line {
+  transform-origin: left;
+  transition: width .4s var(--ease-out);
+}
+
+.about-content:hover .label-line {
+  width: 60px;
 }
 
 @media (max-width: 900px) {

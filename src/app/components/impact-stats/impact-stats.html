@@ -1,0 +1,12 @@
+<section class="impact" aria-label="ZIMTA at a glance">
+  <div class="impact-container">
+    @for (stat of stats; track stat.label; let i = $index) {
+      <div class="stat">
+        <span class="value">
+          {{ format(display()[i], stat) }}<span class="suffix">{{ stat.suffix }}</span>
+        </span>
+        <span class="label">{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+</section>

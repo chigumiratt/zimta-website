@@ -14,6 +14,9 @@
         Explore the latest articles, announcements
         and educational updates.
       </p>
+      <a routerLink="/events" class="events-link">
+        View upcoming events &amp; workshops <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
@@ -55,7 +58,7 @@
 
       <div class="news-grid">
         @for (article of filteredArticles(); track article.id) {
-          <article class="news-card">
+          <article class="news-card" animate.enter="card-enter">
 
             <a
               [routerLink]="['/news', article.id]"

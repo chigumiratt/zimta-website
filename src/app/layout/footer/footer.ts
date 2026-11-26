@@ -2,29 +2,36 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { Newsletter } from '../../components/newsletter/newsletter';
+import { MAP_LINK_URL, SITE, activeSocialLinks } from '../../core/site-info';
+
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, Newsletter],
   templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })
 export class Footer {
-  currentYear = new Date().getFullYear();
+  readonly currentYear = new Date().getFullYear();
+  readonly site = SITE;
+  readonly social = activeSocialLinks();
+  readonly mapLink = MAP_LINK_URL;
 
-  quickLinks = [
-    { label: 'Home', path: '/' },
+  readonly quickLinks = [
     { label: 'About ZIMTA', path: '/about' },
     { label: 'Leadership', path: '/leadership' },
     { label: 'Membership', path: '/membership' },
-    { label: 'News & Events', path: '/news' },
+    { label: 'News', path: '/news' },
+    { label: 'Events', path: '/events' },
     { label: 'Contact Us', path: '/contact' }
   ];
 
-  services = [
-    'Legal Support',
-    'Welfare Programmes',
-    'Professional Development',
-    'Teacher Advocacy'
+  readonly memberLinks = [
+    { label: 'Join ZIMTA', path: '/membership/register' },
+    { label: 'Member Services', path: '/services' },
+    { label: 'Resources & Downloads', path: '/resources' },
+    { label: 'FAQ', path: '/faq' },
+    { label: 'Member Portal', path: '/login' }
   ];
 }

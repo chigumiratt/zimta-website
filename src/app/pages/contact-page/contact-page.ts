@@ -1,11 +1,15 @@
 
 import { Component, inject, signal } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import {
   FormBuilder,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+
+import { FormSubmit } from '../../core/form-submit';
+import { MAP_EMBED_URL, MAP_LINK_URL, SITE } from '../../core/site-info';
 
 @Component({
   selector: 'app-contact-page',
@@ -30,28 +34,65 @@ export class ContactPage {
     'Other'
   ];
 
+  private readonly forms = inject(FormSubmit);
+
+  readonly sending = signal(false);
+  readonly statusKind = signal<'success' | 'info' | 'error'>('info');
+  readonly mailtoLink = signal('');
+
+  readonly mapLink = MAP_LINK_URL;
+  readonly mapEmbed = inject(DomSanitizer)
+    .bypassSecurityTrustResourceUrl(MAP_EMBED_URL);
+
   readonly contactDetails = [
     {
       icon: '📍',
       title: 'Head Office',
-      value: 'Harare, Zimbabwe'
+      value: `${SITE.address.building}, ${SITE.address.street}, ${SITE.address.city}`,
+      href: MAP_LINK_URL
     },
     {
       icon: '📞',
       title: 'Telephone',
-      value: 'To be confirmed'
+      value: SITE.phone || 'To be confirmed',
+      href: SITE.phone ? 'tel:' + SITE.phone.replace(/\s/g, '') : ''
     },
     {
       icon: '✉️',
       title: 'Email Address',
-      value: 'To be confirmed'
+      value: SITE.email || 'To be confirmed',
+      href: SITE.email ? 'mailto:' + SITE.email : ''
+    },
+    {
+      icon: '💬',
+      title: 'WhatsApp',
+      value: SITE.whatsapp ? '+' + SITE.whatsapp : '',
+      href: SITE.whatsapp ? 'https://wa.me/' + SITE.whatsapp : ''
     },
     {
       icon: '🕒',
       title: 'Office Hours',
-      value: 'To be confirmed'
+      value: SITE.officeHours || 'To be confirmed',
+      href: ''
     }
-  ];
+  ].filter(detail => detail.value);
+
+  /*
+   * Provincial offices. TODO: add each office's confirmed phone/email.
+   * Empty contacts fall back to "Contact head office".
+   */
+  readonly provinces = [
+    'Bulawayo',
+    'Harare',
+    'Manicaland',
+    'Mashonaland Central',
+    'Mashonaland East',
+    'Mashonaland West',
+    'Masvingo',
+    'Matabeleland North',
+    'Matabeleland South',
+    'Midlands'
+  ].map(name => ({ name, phone: '', email: '' }));
 
   readonly contactForm = this.fb.nonNullable.group({
 
@@ -119,21 +160,51 @@ export class ContactPage {
       (control.dirty || control.touched);
   }
 
-  submitForm(): void {
+  async submitForm(): Promise<void> {
 
     this.statusMessage.set('');
+    this.mailtoLink.set('');
 
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       return;
     }
 
-    // Future Spring Boot API integration.
-    // POST /api/v1/enquiries
+    const enquiry = this.contactForm.getRawValue();
 
+    this.sending.set(true);
+    const result = await this.forms.send('contact', enquiry);
+    this.sending.set(false);
+
+    if (result === 'sent') {
+      this.statusKind.set('success');
+      this.statusMessage.set(
+        'Thank you, ' + enquiry.fullName.split(' ')[0] +
+        '. Your message has been sent and our team will respond soon.'
+      );
+      this.contactForm.reset();
+      return;
+    }
+
+    if (SITE.email) {
+      const body =
+        enquiry.message + '\n\n' +
+        enquiry.fullName + '\n' + enquiry.email +
+        (enquiry.phone ? '\n' + enquiry.phone : '');
+
+      this.mailtoLink.set(
+        'mailto:' + SITE.email +
+        '?subject=' + encodeURIComponent('[' + enquiry.enquiryType + '] ' + enquiry.subject) +
+        '&body=' + encodeURIComponent(body)
+      );
+    }
+
+    this.statusKind.set(result === 'error' ? 'error' : 'info');
     this.statusMessage.set(
-      'Form validation successful. ' +
-      'Online enquiry submission is not yet available.'
+      (result === 'error'
+        ? 'We could not send your message just now. '
+        : 'Online messaging is not available yet. ') +
+      'Please ' + this.forms.fallbackContact() + '.'
     );
   }
 }

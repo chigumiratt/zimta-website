@@ -2,10 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>ZimtaWebsite</title>
+  <title>ZIMTA | Zimbabwe Teachers' Association</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Defaults; core/seo.ts updates these per page -->
+  <meta name="description" content="The Zimbabwe Teachers' Association supports educators, protects their interests and promotes quality public education across Zimbabwe. Join ZIMTA today.">
+  <meta name="theme-color" content="#00582b">
+
+  <meta property="og:site_name" content="ZIMTA – Zimbabwe Teachers' Association">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_ZW">
+  <meta property="og:title" content="ZIMTA | Zimbabwe Teachers' Association">
+  <meta property="og:description" content="Supporting educators, protecting their interests and promoting quality public education across Zimbabwe.">
+  <meta property="og:image" content="https://www.zimta.org.zw/images/zimta-hero.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Structured data so search engines understand who ZIMTA is.
+       TODO: add "telephone", "email" and "sameAs" (social profile URLs) once confirmed. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Zimbabwe Teachers' Association",
+    "alternateName": "ZIMTA",
+    "url": "https://www.zimta.org.zw",
+    "logo": "https://www.zimta.org.zw/images/brand/zimta-logo.png",
+    "foundingDate": "1942",
+    "description": "A professional association and trade union representing teachers and education personnel across Zimbabwe.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ZIMTA House, 190 Herbert Chitepo Avenue",
+      "addressLocality": "Harare",
+      "addressCountry": "ZW"
+    }
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>

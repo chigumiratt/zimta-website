@@ -645,19 +645,25 @@
 
               <button
                 type="submit"
-                class="next-button">
-                Submit Application →
+                class="next-button"
+                [disabled]="submitting() || submitted()">
+                {{ submitting() ? 'Submitting…' : 'Submit Application →' }}
               </button>
 
             }
 
           </div>
 
-          @if (statusMessage()) {
-            <div class="status-message" role="status">
-              {{ statusMessage() }}
-            </div>
-          }
+          <div role="status" aria-live="polite">
+            @if (statusMessage()) {
+              <div class="status-message" [class]="statusKind()">
+                <p>{{ statusMessage() }}</p>
+                @if (statusKind() !== 'success') {
+                  <a routerLink="/resources">Go to Resources →</a>
+                }
+              </div>
+            }
+          </div>
 
         </form>
 

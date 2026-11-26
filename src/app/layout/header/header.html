@@ -1,36 +1,59 @@
 
-<header class="site-header">
+<header class="site-header" [class.scrolled]="scroll.scrolled()">
   <div class="topbar">
     <span>ZIMTA House, Harare, Zimbabwe</span>
     <span>Zimbabwe Teachers' Association</span>
   </div>
 
   <nav class="navbar" aria-label="Main navigation">
-    <a routerLink="/" class="brand">
-      <span class="brand-name">ZIMTA</span>
-      <span class="brand-subtitle">
-        Zimbabwe Teachers' Association
-      </span>
+    <a routerLink="/" class="brand" aria-label="ZIMTA – Zimbabwe Teachers' Association, home">
+      @if (!logoFailed()) {
+        <img
+          #logo
+          class="brand-logo"
+          src="/images/brand/zimta-logo.png"
+          alt="ZIMTA – Zimbabwe Teachers' Association"
+          width="185"
+          height="115"
+          fetchpriority="high"
+          (error)="logoFailed.set(true)"
+        />
+      } @else {
+        <!-- Text fallback, shown only if the logo image can't load -->
+        <span class="brand-text">
+          <span class="brand-name">ZIMTA</span>
+          <span class="brand-subtitle">
+            Zimbabwe Teachers' Association
+          </span>
+        </span>
+      }
     </a>
 
     <button
       class="menu-toggle"
       type="button"
+      [class.open]="menuOpen()"
       (click)="toggleMenu()"
       [attr.aria-expanded]="menuOpen()"
       aria-label="Toggle navigation">
-      ☰
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
 
     <div class="nav-links" [class.open]="menuOpen()">
-      @for (link of links; track link.path) {
+      @for (link of links; track link.path; let i = $index) {
         <a [routerLink]="link.path"
+           routerLinkActive="active"
+           ariaCurrentWhenActive="page"
+           [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+           [style.--i]="i"
            (click)="menuOpen.set(false)">
           {{ link.label }}
         </a>
       }
 
-      <a class="login-button" routerLink="/login">
+      <a class="login-button" routerLink="/login" [style.--i]="links.length">
         Member Login
       </a>
     </div>

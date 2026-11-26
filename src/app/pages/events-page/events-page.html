@@ -1,0 +1,91 @@
+<main class="std-page">
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Events</span>
+      </nav>
+      <h1>Events &amp; Workshops</h1>
+      <p>
+        Training, meetings and gatherings for ZIMTA members and the
+        wider education community.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">What's on</span>
+        <h2>Upcoming Events</h2>
+      </div>
+
+      <div class="event-list">
+        @for (event of upcoming; track event.id) {
+          <article class="event card">
+            <time class="date-block" [attr.datetime]="event.date">
+              <span class="month">{{ event.date | date:'MMM' }}</span>
+              <span class="day">{{ event.date | date:'d' }}</span>
+              <span class="year">{{ event.date | date:'y' }}</span>
+            </time>
+
+            <div class="event-body">
+              <span class="tag">{{ event.category }}</span>
+              <h3>{{ event.title }}</h3>
+              <p>{{ event.summary }}</p>
+
+              <ul class="meta">
+                <li><span aria-hidden="true">🕒</span> {{ event.time }}</li>
+                <li><span aria-hidden="true">📍</span> {{ event.venue }}</li>
+              </ul>
+            </div>
+
+            <div class="event-actions">
+              @if (event.link) {
+                <a class="btn-solid" [href]="event.link" target="_blank" rel="noopener">
+                  Register
+                </a>
+              }
+              <a class="btn-ghost" [href]="events.calendarLink(event)"
+                 target="_blank" rel="noopener">
+                Add to calendar
+              </a>
+            </div>
+          </article>
+        } @empty {
+          <div class="card empty">
+            <h3>No upcoming events right now</h3>
+            <p>
+              New workshops and meetings are announced regularly.
+              Check back soon, or follow our
+              <a routerLink="/news">news page</a> for updates.
+            </p>
+          </div>
+        }
+      </div>
+
+      @if (past.length) {
+        <h2 class="past-heading">Past Events</h2>
+        <ul class="past-list">
+          @for (event of past; track event.id) {
+            <li>
+              <time [attr.datetime]="event.date">{{ event.date | date:'d MMM y' }}</time>
+              <span>{{ event.title }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Want to host or suggest an event?</h2>
+    <p>Districts and members are welcome to propose workshops and meetings.</p>
+    <div class="actions">
+      <a routerLink="/contact" class="btn-solid">Get in touch <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+</main>

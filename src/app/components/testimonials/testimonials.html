@@ -1,0 +1,28 @@
+<section class="testimonials">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">MEMBER VOICES</span>
+      <h2>What Our Members Say</h2>
+    </div>
+
+    <div class="grid">
+      @for (t of testimonials; track $index) {
+        <figure class="quote-card">
+          <span class="mark" aria-hidden="true">“</span>
+          <blockquote>{{ t.quote }}</blockquote>
+          <figcaption>
+            @if (t.photo) {
+              <img [src]="t.photo" alt="" width="48" height="48" loading="lazy" />
+            } @else {
+              <span class="avatar" aria-hidden="true">{{ initials(t.name) }}</span>
+            }
+            <span>
+              <strong>{{ t.name }}</strong>
+              <small>{{ t.role }}</small>
+            </span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
